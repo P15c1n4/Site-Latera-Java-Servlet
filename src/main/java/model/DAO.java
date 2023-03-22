@@ -478,7 +478,7 @@ public class DAO {
     }
   
     public boolean gravaOrder(Order order){
-        String gra = "INSERT INTO orders (idUser, externalId, orderType, orderQuant, orderDate, status, orderTikatQuant, orderItems) VALUES(?,?,?,?,now(),?,?,?)";
+        String gra = "INSERT INTO orders (idUser, externalId, orderType, orderQuant, orderDate, status, orderTikatQuant, orderItems, orderPrice) VALUES(?,?,?,?,now(),?,?,?,?)";
         
         try{
             Connection con = conectarMysql();
@@ -491,7 +491,8 @@ public class DAO {
             pst.setInt(4, order.getOderQuant());
             pst.setString(5, order.getOrderStatus());
             pst.setInt(6, order.getOfferTikatQuant());
-            pst.setString(7, order.getOfferItems());            
+            pst.setString(7, order.getOfferItems());  
+            pst.setString(8, order.getOffertPrice());  
             
            pst.executeUpdate();
            
@@ -506,6 +507,133 @@ public class DAO {
         }
         
     }
+    
+    public boolean getOrder(Order order){
+        String geo = "Select * from orders where externalId = ?";
+        
+        try{
+            Connection con = conectarMysql();
+            
+            PreparedStatement pst = con.prepareStatement(geo);
+            
+            pst.setString(1, order.getExternalId());
+            
+            ResultSet rs = pst.executeQuery();
+            
+            if(rs.next()){
+                
+                order.setOderQuant(rs.getInt("orderQuant"));
+                order.setIdAccount(rs.getNString("idUser"));
+                order.setOfferType(rs.getInt("orderType"));
+                order.setOrderDate(rs.getTimestamp("orderDate"));
+                order.setOrderStatus(rs.getString("status"));
+                order.setOfferTikatQuant(rs.getInt("orderTikatQuant"));
+                order.setOfferItems(rs.getString("orderItems"));
+                order.setOffertPrice(rs.getString("orderPrice"));
+                
+                
+                con.close();
+                return true;
+                
+            }
+            
+            con.close();
+            return false;
+            
+        }catch(Exception e){
+            System.out.println(e);
+            return false;
+            
+        }
+        
+        
+        
+    }
+    
+    
+    public boolean atualizaOrderStatus(Order order){
+        String aos = "UPDATE orders SET status = ? WHERE externalId = ?";
+        
+        try{
+            
+            Connection con = conectarMysql();
+            
+            PreparedStatement pst = con.prepareStatement(aos);
+            
+            pst.setString(1, order.getOrderStatus());
+            pst.setString(2, order.getExternalId());
+            
+            return true;
+            
+            
+        }catch(Exception e){
+            
+            System.out.println(e);
+            return false;
+        }
+        
+        
+    }
+    
+    public boolean validaPrimeiroLogin(JavaBeans javabeans){
+        
+        String vpl = "SELECT * FROM dbo.sharedTCat WHERE ownerAccountDbId = ?";
+        
+        try{
+            
+            Connection con = conectarSqlServer("sharedDB");
+            
+            PreparedStatement pst = con.prepareStatement(vpl);
+            
+            pst.setString(1, javabeans.getIdAccount());
+            
+            ResultSet rs = pst.executeQuery();
+            
+            if(rs.next()){
+                
+                con.close();
+                return true;
+            }
+            
+            con.close();
+            return false;
+            
+        }catch(Exception e){
+            
+            System.out.println(e);
+            return false;
+            
+        }
+
+    }
+    
+    public boolean entregaOrderTikat(Order order){
+        
+        String eto = "UPDATE dbo.sharedTCat SET TCatAmount = TCatAmount + ? WHERE ownerAccountDbId = ?";
+        
+        try{
+            Connection con = conectarSqlServer("sharedDB");
+            
+            PreparedStatement pst = con.prepareStatement(eto);
+            
+            pst.setInt(1, order.getOfferTikatQuant());
+            pst.setString(2, order.getIdAccount());
+            
+            pst.executeUpdate();
+         
+            con.close();
+            return true;
+            
+        }catch(Exception e){
+            
+            System.out.println(e);
+            return false;
+        }
+        
+        
+    }
+    
+    
 
 }
 

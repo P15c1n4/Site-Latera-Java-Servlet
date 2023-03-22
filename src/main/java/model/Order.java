@@ -1,19 +1,26 @@
 package model;
 
+import java.sql.Timestamp;
+
+
 
 public class Order extends Offert {
+
+
     private String externalId;
     private String orderStatus;
     private int oderQuant;
+    private Timestamp orderDate;
     
     public Order() {
         super();
     }
-    public Order(String externalId, String orderStatus, int oderQuant) {
+    public Order(String externalId, String orderStatus, int oderQuant, Timestamp orderDate) {
         super();
         this.externalId = externalId;
         this.orderStatus = orderStatus;
         this.oderQuant = oderQuant;
+        this.orderDate = orderDate;
     }
 
  
@@ -39,5 +46,13 @@ public class Order extends Offert {
 
     public void setOderQuant(int oderQuant) {
         this.oderQuant = oderQuant;
+    }
+
+    public Timestamp getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(Timestamp orderDate) {
+        this.orderDate = orderDate;
     }
 }

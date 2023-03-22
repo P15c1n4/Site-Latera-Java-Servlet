@@ -1,0 +1,10 @@
+model\JavaBeans.class
+model\Autor.class
+model\DataHora.class
+controller\Controller.class
+model\Character.class
+model\AtualizaPedido.class
+model\Pay.class
+model\Offert.class
+model\Order.class
+model\DAO.class
