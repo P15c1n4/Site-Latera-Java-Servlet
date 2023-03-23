@@ -29,10 +29,7 @@ public class AtualizaPedido {
                 System.out.println("\nFalha ao adcionar Tikats a conta: "+order.getIdAccount()+" Pedido:"+order.getExternalId());
             }
         }// codigo adcional que para conversar com a API do tera ainda não disponivel!
-        
-        
 
-        
         
         
     }

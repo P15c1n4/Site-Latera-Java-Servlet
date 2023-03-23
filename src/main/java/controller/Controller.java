@@ -181,6 +181,8 @@ public class Controller extends HttpServlet {
             return;
         }
         
+        order.setIdAccount(request.getSession().getAttribute("userid").toString());
+        
         pay.geraPedido(request, response, order);
         
     }

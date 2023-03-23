@@ -38,7 +38,7 @@
                     <div id="productDescRightDiv">
                         <div id="productDescRightLimitDiv">
                             <h2><%out.print(request.getAttribute("title"));%></h2>
-                            <% if(!request.getAttribute("type").toString().equals("0")){ %><a class="botao2" href="/latera/pay?id=<% out.print(request.getAttribute("id")); %>" >COMPRE AGORA! por R$<%out.print(request.getAttribute("price"));%></a><% } %>
+                            <% if(!request.getAttribute("type").toString().equals("0")){ %><a class="botao2" href="/latera/pay?id=<% out.print(request.getAttribute("id")); %>" target="_blank">COMPRE AGORA! por R$<%out.print(request.getAttribute("price"));%></a><% } %>
                             <div id="productDescTextDiv">
                                 <%out.print(request.getAttribute("desc"));%>
                             </div>

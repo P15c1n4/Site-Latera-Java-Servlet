@@ -523,7 +523,7 @@ public class DAO {
             if(rs.next()){
                 
                 order.setOderQuant(rs.getInt("orderQuant"));
-                order.setIdAccount(rs.getNString("idUser"));
+                order.setIdAccount(rs.getString("idUser"));
                 order.setOfferType(rs.getInt("orderType"));
                 order.setOrderDate(rs.getTimestamp("orderDate"));
                 order.setOrderStatus(rs.getString("status"));
@@ -552,7 +552,7 @@ public class DAO {
     
     
     public boolean atualizaOrderStatus(Order order){
-        String aos = "UPDATE orders SET status = ? WHERE externalId = ?";
+        String aos = "UPDATE orders SET status = ?,mpId = ? WHERE externalId = ?";
         
         try{
             
@@ -561,8 +561,12 @@ public class DAO {
             PreparedStatement pst = con.prepareStatement(aos);
             
             pst.setString(1, order.getOrderStatus());
-            pst.setString(2, order.getExternalId());
+            pst.setString(2, order.getMpId());
+            pst.setString(3, order.getExternalId());
             
+            pst.executeUpdate();
+
+            con.close();
             return true;
             
             
