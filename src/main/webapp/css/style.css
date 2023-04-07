@@ -564,7 +564,7 @@ footer a{
 }
 
 
-
+z
 #SingupInfo{
     background: url(/latera/img/register2.jpg);
     height: 600px;
@@ -678,6 +678,7 @@ footer a{
 .centralMainDiv{
     height: 1200px;
     background: url(/latera/img/background1.jpg);
+    background-size: contain;
 }
 
 .headerCentralDiv{
