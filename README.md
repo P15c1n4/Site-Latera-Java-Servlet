@@ -1,5 +1,5 @@
 #  Site Latera.
-## Site simples + Backend feito em java funcionando em cima do DB do jogo tera online.
+## Site simples + Backend feito em java funcionando em cima do jogo tera online.
 
 
 >Este site utiliza da base de dados local do servidor de Tera que pode ser alterado na classe DAO.java pata um banco real.
