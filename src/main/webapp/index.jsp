@@ -249,7 +249,7 @@
                     <p>Contate-me via Steam!</p>
                 </div>
                 <div class="socialText">
-                    <a href="https://discord.gg/nKjvvnGujf" target="_blank">
+                    <a href="https://discord.gg/" target="_blank">
                         <img src="img/discord.png" alt="Discord icon" title="Entrar no discord"></a>
                     <p>Entre no nosso Discord!</p>
                 </div>

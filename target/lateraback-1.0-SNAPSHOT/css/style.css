@@ -563,8 +563,6 @@ footer a{
     width: 400px;
 }
 
-
-z
 #SingupInfo{
     background: url(/latera/img/register2.jpg);
     height: 600px;
@@ -1106,6 +1104,7 @@ main{
         width: 400px;
         border-radius: 50%;
         margin-bottom: 15px;
+        margin-left: 40px;
     }
 
     #sobre{
