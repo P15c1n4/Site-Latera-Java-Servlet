@@ -2,7 +2,7 @@
 ## Site simples + Backend feito em java funcionando em cima do jogo tera online.
 
 
->Este site utiliza da base de dados local do servidor de Tera que pode ser alterado na classe DAO.java pata um banco real.
+>Este site utiliza da base de dados local do servidor de Tera que pode ser alterado na classe DAO.java para um banco real.
 
 ### Home
 ![Imagem da pagina inicial do site](https://cdn.discordapp.com/attachments/1122605734115410144/1122621137508126911/Screenshot_1.png)
