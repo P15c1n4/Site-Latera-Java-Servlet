@@ -1,8 +1,11 @@
 #  Site Latera.
 ## Site simples + Backend feito em java funcionando em cima do jogo tera online.
 
+Você pode ver a demo clicando [AQUI](https://playlatera.com)
 
->Este site utiliza da base de dados local do servidor de Tera que pode ser alterado na classe DAO.java para um banco real.
+<br />
+
+>Este site utiliza uma base de dados local do servidor de Tera online, baseado na versão 100.02.
 
 ### Home
 ![Imagem da pagina inicial do site](https://cdn.discordapp.com/attachments/1122605734115410144/1122621137508126911/Screenshot_1.png)
