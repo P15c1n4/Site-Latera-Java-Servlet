@@ -1,7 +1,7 @@
 #  Site Latera.
 ## Site simples + Backend feito em java funcionando em cima do jogo tera online.
 
-Você pode ver a demo clicando [AQUI](http://playlatera.com:8080)
+Você pode ver a demo clicando [AQUI](http://playlatera.com:8081)
 
 <br />
 
