@@ -15,7 +15,7 @@ Você pode ver a demo clicando [AQUI](http://playlatera.com:8081)
 ![Imagem da pagina inicial do site mostrando o conteúdo](https://cdn.discordapp.com/attachments/1122605734115410144/1122621137965301851/Screenshot_2.png)
 
 
-### Hall Principál e integração como baco de dados
+### Hall Principal e integração como banco de dados
 ![Imagem Do hall de entrada do site](https://cdn.discordapp.com/attachments/1122605734115410144/1122621138414096465/Screenshot_3.png)
 
 
