@@ -55,7 +55,8 @@ body{
 #mainDiv{
     height: 1200px;
     background: url(/latera/img/background2.jpg); 
-    background-size: contain;
+    background-size: cover;
+    background-position: center;
 }
 
 

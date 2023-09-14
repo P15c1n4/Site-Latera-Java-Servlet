@@ -169,8 +169,8 @@
                 <h2>Download!</h2>
                 <p>Baixe agora mesmo <span>no PC!</span> Download via launcher(web install) ou download direto(Jogo completo)</p>
                 <div class="textoWireBotao Flex6">
-                    <li><a href="#wireframe" target="_blank" class="Botao">Launcher</a></li>
-                    <li><a href="#wireframe" target="_blank" class="Botao">Instalador_Direto</a></li>
+                    <li><a href="#" class="Botao">Launcher</a></li>
+                    <li><a href="#" class="Botao">Instalador_Direto</a></li>
                 </div>
             </div>
             <div id="down">
@@ -186,7 +186,7 @@
                 <div class="Card">
                     <img src="img/card1.jpg" alt="darkan boss tera online privare server">
                 <h3>Dungeons</h3>
-                    <p>As dungeons em Tera são desafiantes e oferecem recompensas valiosas.
+                    <p style="text-align: center;">As dungeons em Tera são desafiantes e oferecem recompensas valiosas.
                           Em um nosso servidor, elas
                            podem ter sido re-balanceadas
                             para aumentar a dificuldade.
@@ -201,7 +201,7 @@
                 <div class="Card">
                     <img src="img/card2.jpg" alt="pvp tera online privare server">
                                         <h3>PVP open word</h3>
-                    <p>O PVP em nosso servidor foi re-balanceado, oferecendo uma experiência
+                    <p style="text-align: center;">O PVP em nosso servidor foi re-balanceado, oferecendo uma experiência
                           mais justa e emocionante. Isso inclui mudanças
                            nas habilidades e equipamentos dos jogadores,
                             novas regras e mecanismos para tornar as batalhas
@@ -214,7 +214,7 @@
                 <div class="Card">
                     <img src="img/card3.jpg" alt="pvp tera online privare server">
                     <h3>Rally, civil unrest e eventos</h3>
-                    <p>Os eventos open world em Tera como "Rally" oferecem novos
+                    <p style="text-align: center;">Os eventos open world em Tera como "Rally" oferecem novos
                          desafios e recompensas para os jogadores em um servidor
                           privado. Um exemplo é o evento "Civil Unrest", onde os
                            jogadores se unem em uma batalha entre guilds. Isso inclui

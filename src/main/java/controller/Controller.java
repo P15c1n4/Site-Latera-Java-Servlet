@@ -183,7 +183,14 @@ public class Controller extends HttpServlet {
         
         order.setIdAccount(request.getSession().getAttribute("userid").toString());
         
-        pay.geraPedido(request, response, order);
+        request.setAttribute("erro","Sistema de pagamento desligado!");
+        RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
+        rd.forward(request, response);
+        
+        
+        
+        //habilita o pagamento com mercado pago
+        //pay.geraPedido(request, response, order);
         
     }
 
@@ -316,6 +323,10 @@ public class Controller extends HttpServlet {
         }
         
         ArrayList<Autor> result = dao.findEvent(autor);
+        
+        if(result == null){
+            return;
+        }
         
         Gson gson = new Gson();
         String json = gson.toJson(result);
@@ -551,7 +562,6 @@ public class Controller extends HttpServlet {
             user.setUserSenha(gerarHash(rSenha));
             
             if(dao.register(user)){
-                System.out.println("chegou");
                 request.setAttribute("alert","Usuário registrado com sucesso!" );
                 RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
                 rd.forward(request, response);

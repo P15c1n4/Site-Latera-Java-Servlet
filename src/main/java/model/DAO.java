@@ -15,20 +15,21 @@ public class DAO {
     DataHora data = new DataHora();
     
     private final String driver = "com.mysql.cj.jdbc.Driver";
-    private final String url = "jdbc:mysql://127.0.0.1:3306/terapi?useTimezone=true&serverTimezone=UTC";
+    private final String url = "jdbc:mysql://192.168.15.201:3306/";
+    private final String urlFinal = "?useTimezone=true&serverTimezone=UTC";
     private final String user = "root";
-    private final String password = "";
+    private final String password = "123456";
 
     private final String driverSql = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-    private final String urlSql = "jdbc:sqlserver://192.168.15.155:1433;encrypt=false;databaseName=";
+    private final String urlSql = "jdbc:sqlserver://192.168.15.201:1433;encrypt=false;databaseName=";
     private final String userSql = "sa";
     private final String passwordSql = "U6SjJk3ZyQhrv5tq";
 
-    private Connection conectarMysql() {
+    private Connection conectarMysql(String db) {
         Connection con = null;
         try {
             Class.forName(driver);
-            con = DriverManager.getConnection(url, user, password);
+            con = DriverManager.getConnection(url+db+urlFinal, user, password);
             return con;
         } catch (Exception e) {
             System.out.println(e);
@@ -49,11 +50,11 @@ public class DAO {
     }
 
     public boolean login(JavaBeans user) {
-        String login = "select * from user_info where user_name = ? and user_pass = ?";
+        String login = "select * from account_info where userName = ? and passWord = ?";
 
         try {
 
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("teraapi");
             PreparedStatement pst = con.prepareStatement(login);
 
             pst.setString(1, user.getUserAccName());
@@ -63,9 +64,9 @@ public class DAO {
 
             if (rs.next()) {
 
-                user.setUserAccName(rs.getString("user_name"));
-                user.setUserEmail(rs.getString("user_email"));
-                user.setIdAccount(rs.getString("id"));
+                user.setUserAccName(rs.getString("userName"));
+                user.setUserEmail(rs.getString("email"));
+                user.setIdAccount(rs.getString("accountDBID"));
 
                 con.close();
                 return true;
@@ -92,10 +93,10 @@ public class DAO {
 
     public boolean register(JavaBeans user) {
 
-        String reg = "insert into user_info (user_name, user_pass, user_email) values(?,?,?)";
+        String reg = "insert into account_info (userName, passWord, email) values(?,?,?)";
 
         try {
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("teraapi");
 
             PreparedStatement pst = con.prepareStatement(reg);
             pst.setString(1, user.getUserName());
@@ -116,11 +117,11 @@ public class DAO {
     }
 
     public boolean checkUser(JavaBeans user) {
-        String che = "select * from user_info where user_name = ?";
+        String che = "select * from account_info where userName = ?";
 
         try {
 
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("teraapi");
 
             PreparedStatement pst = con.prepareStatement(che);
             pst.setString(1, user.getUserName());
@@ -309,10 +310,10 @@ public class DAO {
     
         
     public boolean event(Autor user){
-        String eve = "SELECT * FROM evntsInfo WHERE id = ?";
+        String eve = "SELECT * FROM evntsinfo WHERE id = ?";
         
         try{
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
             
             PreparedStatement pst = con.prepareStatement(eve);
             pst.setString(1, user.getAutorId());
@@ -346,13 +347,13 @@ public class DAO {
         String fin;
        
         if(user.getAutorType().equals("0")){
-            fin = "SELECT * FROM evntsInfo ORDER BY eventTime DESC";
+            fin = "SELECT * FROM evntsinfo ORDER BY eventTime DESC";
         }else{
-            fin = "SELECT * FROM evntsInfo WHERE eventType = ? ORDER BY eventTime DESC";
+            fin = "SELECT * FROM evntsinfo WHERE eventType = ? ORDER BY eventTime DESC";
         }
         
         try{
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
 
             PreparedStatement pst = con.prepareStatement(fin);
             
@@ -395,7 +396,7 @@ public class DAO {
         
         try{
         
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
         
             PreparedStatement pst = con.prepareStatement(off);
             pst.setInt(1, offert.getOffertId());
@@ -444,7 +445,7 @@ public class DAO {
         
         try{
             
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
         
             PreparedStatement pst = con.prepareStatement(lit);
             
@@ -481,7 +482,7 @@ public class DAO {
         String gra = "INSERT INTO orders (idUser, externalId, orderType, orderQuant, orderDate, status, orderTikatQuant, orderItems, orderPrice) VALUES(?,?,?,?,now(),?,?,?,?)";
         
         try{
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
             
             PreparedStatement pst = con.prepareStatement(gra);
             
@@ -512,7 +513,7 @@ public class DAO {
         String geo = "Select * from orders where externalId = ?";
         
         try{
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
             
             PreparedStatement pst = con.prepareStatement(geo);
             
@@ -556,7 +557,7 @@ public class DAO {
         
         try{
             
-            Connection con = conectarMysql();
+            Connection con = conectarMysql("weblatera");
             
             PreparedStatement pst = con.prepareStatement(aos);
             

@@ -99,7 +99,8 @@ body{
 
 #mainDiv{
     background: url(/latera/img/background3.jpg);
-    background-size: contain;
+    background-size: cover;
+    background-position: center;
     height: 1200px;
 }
 

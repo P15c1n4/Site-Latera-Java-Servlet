@@ -60,7 +60,7 @@
                             <div class="mainContentBottomConteudoSemanalDiv Flex7">
                                 <div class="mainContentBottomIconsDiv Flex">
                                     <a href="https://discord.gg/nKjvvnGujf" target="_blank"><img src="img/discordico.png" alt="icon"></a>
-                                    <a href="https://github.com/LBisetto" target="_blank"><img src="img/git.png" alt="icon"></a>
+                                    <a href="https://github.com/P15c1n4" target="_blank"><img src="img/git.png" alt="icon"></a>
                                     <a href=""><img src="img/insta.png" alt="icon"></a>
                                     <a href=""><img src="img/pay.png" alt="icon"></a>
                                 </div>
@@ -74,7 +74,7 @@
                                     </iframe>
                                     <div class="mainContentBottomEventsUpdateDiv Flex7">
                                         <a href="/latera/event?id=9" class="Botao">Patch notes</a>
-                                        <a href="http://piscina-play.ddns.net:7485/tera/ShopAuth?authKey=7a218b22-8897-48db-9333-501218b27e93" target="_blank" class="Botao">Códigos</a>
+                                        <a href="" target="_blank" class="Botao">Códigos</a>
                                         <a href="" class="Botao">Sua Arte</a>
                                         <a href="https://discord.gg/nKjvvnGujf" target="_blank" class="Botao">Suporte</a>
                                     </div>
