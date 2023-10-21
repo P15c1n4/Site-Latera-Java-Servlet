@@ -21,8 +21,6 @@ import com.google.common.util.concurrent.RateLimiter;
 import com.mercadopago.exceptions.MPApiException;
 import com.mercadopago.exceptions.MPException;
 import jakarta.servlet.ServletException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import model.DataHora;
 import model.Offert;
 import model.Order;
