@@ -1,7 +1,7 @@
-#  Site Latera.
-## Site simples + Backend feito em java funcionando em cima do jogo tera online.
+#  Site Latera. 2023 discontinued.
+## Site simples + Backend feito em java Servlet, consumindo a versão v100.02.
 
-Você pode ver a demo clicando [AQUI](http://playlatera.com:8081)
+<!---Você pode ver a demo clicando [AQUI](http://playlatera.com:8081)
 
 <br />
 
@@ -24,4 +24,4 @@ Você pode ver a demo clicando [AQUI](http://playlatera.com:8081)
 
 
 ### Loja Integrada com Mercado Pago
-![Imagem da loja do site](https://cdn.discordapp.com/attachments/1122605734115410144/1122621139353604156/Screenshot_5.png)
+![Imagem da loja do site](https://cdn.discordapp.com/attachments/1122605734115410144/1122621139353604156/Screenshot_5.png)-->
